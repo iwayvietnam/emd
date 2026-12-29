@@ -8,6 +8,7 @@
     "require": {
         "php": "^8.2|^8.3|^8.4",
         "amphp/dns": "^2.4",
+        "directorytree/ldaprecord-laravel": "*",
         "elasticsearch/elasticsearch": "^8.17",
         "filament/filament": "^5.6",
         "laravel/framework": "^12.0",
