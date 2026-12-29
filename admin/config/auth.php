@@ -77,8 +77,8 @@ return [
                 'model' => env('AUTH_MODEL', App\Models\User::class),
                 'sync_passwords' => false,
                 'sync_attributes' => [
-                    'name' => 'cn',
-                    'email' => 'mail',
+                    'name' => env('LDAP_SYNC_USER_NAME', 'cn'),
+                    'email' => env('LDAP_SYNC_USER_EMAIL', 'mail'),
                 ],
             ],
         ],
