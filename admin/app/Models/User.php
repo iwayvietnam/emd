@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
+use LdapRecord\Laravel\Auth\LdapAuthenticatable;
+use LdapRecord\Laravel\Auth\AuthenticatesWithLdap;
 
 /**
  * User model class
@@ -18,9 +20,9 @@ use Laravel\Passport\HasApiTokens;
  * @category Models
  * @author   Nguyen Van Nguyen - nguyennv@iwayvietnam.com
  */
-class User extends Authenticatable implements FilamentUser, HasAvatar
+class User extends Authenticatable implements FilamentUser, HasAvatar, LdapAuthenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, AuthenticatesWithLdap;
 
     /**
      * The attributes that are mass assignable.
@@ -77,5 +79,15 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
     {
         $avatar = Avatar::User;
         return asset("avatars/{$avatar->value}");
+    }
+
+    public function getLdapDomainColumn(): string
+    {
+        return 'domain';
+    }
+
+    public function getLdapGuidColumn(): string
+    {
+        return 'guid';
     }
 }
