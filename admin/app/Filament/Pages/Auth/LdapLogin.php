@@ -19,8 +19,8 @@ class LdapLogin extends BaseLogin
             'mail' => $data['email'],
             'password' => $data['password'],
             'fallback' => [
-                'email' => $request->email,
-                'password' => $request->password,
+                'email' => $data['email'],
+                'password' => $data['password'],
             ],
         ];
     }
